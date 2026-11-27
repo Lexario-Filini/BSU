@@ -303,6 +303,7 @@ let ObjInf = [
 ];
 
 
+// Класс для работы с данными
 class SportsCenter {
 
     _objs = [];
@@ -320,7 +321,7 @@ class SportsCenter {
             return false;
         }
 
-        const allowedFields = [
+        let allowedFields = [
             "description", "photoLink", "activity", "date",
             "time", "address", "type", "audience", "trainer", "capacity"
         ];
@@ -333,7 +334,7 @@ class SportsCenter {
 
         if ("description" in Obj &&
             (typeof Obj.description !== "string" ||
-            Obj.description.length === 0 ||
+            Obj.description.trim() === "" ||
             Obj.description.length >= 200)) {
             return false;
         }
@@ -342,7 +343,7 @@ class SportsCenter {
             return false;
         }
 
-        const stringFields = [
+        let stringFields = [
             "activity", "date", "time", "address",
             "type", "audience", "trainer"
         ];
@@ -376,10 +377,10 @@ class SportsCenter {
 
         let result = [...this._objs];
 
-        const sortBy = filterConfig.sortBy || "createdAt";
-        const sortOrder = filterConfig.sortOrder || "asc";
+        let sortBy = filterConfig.sortBy || "createdAt";
+        let sortOrder = filterConfig.sortOrder || "asc";
 
-        const allowedFields = [
+        let allowedFields = [
             "id", "description", "createdAt", "author", "photoLink",
             "activity", "date", "time", "address", "type",
             "audience", "trainer", "capacity"
@@ -401,7 +402,10 @@ class SportsCenter {
 
             result = result.filter(obj => {
                 if (obj[key] instanceof Date) {
-                    return obj[key].getTime() === new Date(filterConfig[key]).getTime();
+                    let filterDate = new Date(filterConfig[key]);
+
+                    return !isNaN(filterDate.getTime()) &&
+                        obj[key].getTime() === filterDate.getTime();
                 }
 
                 if (typeof obj[key] === "string") {
@@ -428,8 +432,14 @@ class SportsCenter {
                 valueB = valueB.toLowerCase();
             }
 
-            if (valueA < valueB) return sortOrder === "asc" ? -1 : 1;
-            if (valueA > valueB) return sortOrder === "asc" ? 1 : -1;
+            if (valueA < valueB) {
+                return sortOrder === "asc" ? -1 : 1;
+            }
+
+            if (valueA > valueB) {
+                return sortOrder === "asc" ? 1 : -1;
+            }
+
             return 0;
         });
 
@@ -450,7 +460,7 @@ class SportsCenter {
         }
 
         if (typeof Obj.description !== "string" ||
-            Obj.description.length === 0 ||
+            Obj.description.trim() === "" ||
             Obj.description.length >= 200) {
             return false;
         }
@@ -461,6 +471,17 @@ class SportsCenter {
 
         if (typeof Obj.author !== "string" || Obj.author.trim() === "") {
             return false;
+        }
+
+        let requiredFields = [
+            "activity", "date", "time", "address",
+            "type", "audience", "trainer", "capacity"
+        ];
+
+        for (let field of requiredFields) {
+            if (!(field in Obj)) {
+                return false;
+            }
         }
 
         return this._isValidPartial({
@@ -491,7 +512,7 @@ class SportsCenter {
     }
 
     editObj(id, Obj) {
-        const existing = this.getObj(id);
+        let existing = this.getObj(id);
 
         if (!existing || !this._isValidPartial(Obj)) {
             return false;
@@ -502,7 +523,7 @@ class SportsCenter {
     }
 
     removeObj(id) {
-        const index = this._objs.findIndex(obj => obj.id === id);
+        let index = this._objs.findIndex(obj => obj.id === id);
 
         if (index === -1) {
             return false;
@@ -538,122 +559,273 @@ class SportsCenter {
 }
 
 
-let center = new SportsCenter(ObjInf);
+// Класс для отображения страницы
+class View {
 
-
-console.log("Все занятия:");
-console.log(center.getObjs());
-
-console.log("Первые 5 занятий:");
-console.log(center.getObjs(0, 5));
-
-console.log("Занятия, начиная с 6-го:");
-console.log(center.getObjs(5, 5));
-
-
-console.log("Занятия по йоге:");
-console.log(center.getObjs(0, 10, { activity: "Йога" }));
-
-console.log("Занятия по адресу:");
-console.log(center.getObjs(0, 10, { address: "Абая, 120" }));
-
-
-console.log("Сортировка по названию занятия:");
-console.log(center.getObjs(0, 10, {
-    sortBy: "activity",
-    sortOrder: "asc"
-}));
-
-console.log("Сортировка по дате в обратном порядке:");
-console.log(center.getObjs(0, 10, {
-    sortBy: "createdAt",
-    sortOrder: "desc"
-}));
-
-
-console.log("Занятие с ID 3:");
-console.log(center.getObj("3"));
-
-
-let newLesson = {
-    id: "21",
-    description: "Новое занятие по плаванию",
-    createdAt: new Date(),
-    author: "Иванов Иван",
-    activity: "Бассейн",
-    date: "2026-11-29",
-    time: "10:00",
-    address: "Центральная, 15",
-    type: "Групповое",
-    audience: "Взрослые",
-    trainer: "Олег Ким",
-    capacity: 10
-};
-
-console.log("Проверка правильного объекта:");
-console.log(center.validateObj(newLesson));
-
-console.log("Проверка неправильного объекта:");
-console.log(center.validateObj({
-    id: "",
-    description: "Тест",
-    createdAt: "неправильная дата",
-    author: ""
-}));
-
-
-console.log("Добавление нового занятия:");
-console.log(center.addObj(newLesson));
-
-console.log("Количество занятий после добавления:");
-console.log(center.getCount());
-
-
-console.log("Изменение занятия:");
-console.log(center.editObj("1", {
-    description: "Обновленная тренировка по фитнесу",
-    capacity: 20
-}));
-
-console.log("Измененный объект:");
-console.log(center.getObj("1"));
-
-console.log("Попытка изменить запрещенное поле:");
-console.log(center.editObj("1", {
-    author: "Другой автор"
-}));
-
-
-console.log("Удаление занятия с ID 2:");
-console.log(center.removeObj("2"));
-
-console.log("Удаление несуществующего занятия:");
-console.log(center.removeObj("100"));
-
-
-let extraLessons = [
-    {
-        id: "22",
-        description: "Дополнительное занятие по пилатесу",
-        createdAt: new Date(),
-        author: "Петров Петр",
-        activity: "Пилатес",
-        date: "2026-11-30",
-        time: "11:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Анна Смирнова",
-        capacity: 10
+    constructor(model) {
+        this.model = model;
+        this.list = document.getElementById("lessonsList");
+        this.userInfo = document.getElementById("userInfo");
+        this.filter = document.getElementById("activityFilter");
+        this.controls = document.getElementById("controls");
     }
-];
 
-console.log("Добавление массива занятий:");
-console.log(center.addAll(extraLessons));
+    // Отображение пользователя
+    showUser(user) {
+        if (user) {
+            this.userInfo.textContent = "Текущий пользователь: " + user;
+        } else {
+            this.userInfo.textContent = "Вы не авторизованы";
+        }
+
+        if (this.controls) {
+            this.controls.style.display = user ? "block" : "none";
+        }
+    }
+
+    // Заполнение фильтра
+    showFilters() {
+        if (!this.filter) {
+            return;
+        }
+
+        this.filter.innerHTML = '<option value="">Все направления</option>';
+
+        let lessons = this.model.getObjs(0, 1000);
+
+        let activities = [...new Set(
+            lessons.map(lesson => lesson.activity)
+        )];
+
+        activities.forEach(activity => {
+            let option = document.createElement("option");
+
+            option.value = activity;
+            option.textContent = activity;
+
+            this.filter.appendChild(option);
+        });
+    }
+
+    // Создание карточки занятия
+    createCard(lesson, user) {
+        let card = document.createElement("div");
+        card.className = "lesson-card";
+
+        let title = document.createElement("h3");
+        title.textContent = lesson.activity;
+
+        let description = document.createElement("p");
+        description.textContent = lesson.description;
+
+        let date = document.createElement("p");
+        date.textContent = "Дата: " + lesson.date;
+
+        let time = document.createElement("p");
+        time.textContent = "Время: " + lesson.time;
+
+        let address = document.createElement("p");
+        address.textContent = "Адрес: " + lesson.address;
+
+        let trainer = document.createElement("p");
+        trainer.textContent = "Тренер: " + lesson.trainer;
+
+        card.append(
+            title,
+            description,
+            date,
+            time,
+            address,
+            trainer
+        );
+
+        if (user && user === lesson.author) {
+            let actions = document.createElement("p");
+            actions.className = "lesson-actions";
+            actions.textContent = "Автор: " + lesson.author;
+
+            let editButton = document.createElement("button");
+            editButton.textContent = "Редактировать";
+            editButton.type = "button";
+
+            let deleteButton = document.createElement("button");
+            deleteButton.textContent = "Удалить";
+            deleteButton.type = "button";
+
+            card.append(actions, editButton, deleteButton);
+        }
+
+        return card;
+    }
+
+    // Отображение списка занятий
+    showLessons(lessons, user) {
+        this.list.innerHTML = "";
+
+        if (lessons.length === 0) {
+            this.list.textContent = "Занятия не найдены";
+            return;
+        }
+
+        lessons.forEach(lesson => {
+            let card = this.createCard(lesson, user);
+            this.list.appendChild(card);
+        });
+    }
+
+    // Обновление страницы
+    update(user) {
+        this.showUser(user);
+        this.showFilters();
+
+        let lessons = this.model.getObjs(0, 1000);
+
+        this.showLessons(lessons, user);
+    }
+}
 
 
-console.log("Очистка коллекции:");
-center.clear();
+// Текущий пользователь
+// Укажи null, если пользователь не авторизован
+var user = "Иванов Иван";
 
-console.log("Количество элементов после очистки:");
-console.log(center.getCount());
+
+// Создание модели и отображения
+var center = new SportsCenter(ObjInf);
+var view = new View(center);
+
+
+// Модуль приложения
+var SportsApp = (function () {
+
+    // Обновление страницы
+    function render() {
+        view.update(user);
+    }
+
+    // Добавление занятия
+    function addObj(Obj) {
+        if (!user) {
+            console.log("Необходимо авторизоваться");
+            return false;
+        }
+
+        Obj = { ...Obj, author: user };
+
+        let result = center.addObj(Obj);
+
+        if (result) {
+            render();
+            console.log("Занятие успешно добавлено");
+        } else {
+            console.log("Не удалось добавить занятие");
+        }
+
+        return result;
+    }
+
+    // Удаление занятия
+    function removeObj(id) {
+        let Obj = center.getObj(id);
+
+        if (!Obj) {
+            console.log("Занятие не найдено");
+            return false;
+        }
+
+        if (!user || Obj.author !== user) {
+            console.log("Нет прав на удаление");
+            return false;
+        }
+
+        let result = center.removeObj(id);
+
+        if (result) {
+            render();
+            console.log("Занятие удалено");
+        }
+
+        return result;
+    }
+
+    // Редактирование занятия
+    function editObj(id, Obj) {
+        let oldObj = center.getObj(id);
+
+        if (!oldObj) {
+            console.log("Занятие не найдено");
+            return false;
+        }
+
+        if (!user || oldObj.author !== user) {
+            console.log("Нет прав на редактирование");
+            return false;
+        }
+
+        let result = center.editObj(id, Obj);
+
+        if (result) {
+            render();
+            console.log("Занятие изменено");
+        } else {
+            console.log("Ошибка изменения занятия");
+        }
+
+        return result;
+    }
+
+    // Поиск занятий
+    function searchObj(text) {
+        if (typeof text !== "string") {
+            return [];
+        }
+
+        let result = center.getObjs(0, 1000).filter(lesson =>
+            lesson.activity.toLowerCase().includes(text.toLowerCase()) ||
+            lesson.description.toLowerCase().includes(text.toLowerCase()) ||
+            lesson.trainer.toLowerCase().includes(text.toLowerCase())
+        );
+
+        view.showLessons(result, user);
+
+        return result;
+    }
+
+    // Фильтрация по направлению
+    function filterObj(activity) {
+        let result;
+
+        if (activity === "") {
+            result = center.getObjs(0, 1000);
+        } else {
+            result = center.getObjs(0, 1000, {
+                activity: activity
+            });
+        }
+
+        view.showLessons(result, user);
+
+        return result;
+    }
+
+    // Получение всех занятий
+    function getAll() {
+        return center.getObjs(0, 1000);
+    }
+
+    // Возвращаем доступные функции
+    return {
+        render,
+        addObj,
+        removeObj,
+        editObj,
+        searchObj,
+        filterObj,
+        getAll
+    };
+
+})();
+
+
+// Первоначальное отображение страницы
+SportsApp.render();
