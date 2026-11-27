@@ -115,3 +115,43 @@ footer {
         align-items: center;
     }
 }
+
+
+#userInfo {
+    text-align: center;
+    margin: 20px;
+    font-weight: bold;
+}
+
+#controls {
+    text-align: center;
+    margin: 20px;
+}
+
+#activityFilter {
+    padding: 8px;
+    margin: 10px;
+}
+
+.lesson-card {
+    background-color: white;
+    padding: 20px;
+    margin: 10px;
+    width: 220px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.lesson-card h3 {
+    color: #217a50;
+}
+
+.lesson-card p {
+    margin: 8px 0;
+}
+
+.lesson-actions {
+    color: #217a50;
+    font-size: 14px;
+    margin-top: 10px;
+}

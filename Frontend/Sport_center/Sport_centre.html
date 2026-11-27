@@ -56,33 +56,28 @@
         </div>
     </section>
 
-    <section id="schedule">
-        <h2>Расписание занятий</h2>
 
-        <div class="card">
-            <h3>Фитнес</h3>
-            <p>Дата: 10 ноября</p>
-            <p>Время: 10:00</p>
-            <p>Адрес: Центральная, 15</p>
-            <button>Записаться</button>
-        </div>
+<section id="schedule">
+    <h2>Расписание занятий</h2>
 
-        <div class="card">
-            <h3>Йога</h3>
-            <p>Дата: 10 ноября</p>
-            <p>Время: 12:00</p>
-            <p>Адрес: Абая, 120</p>
-            <button>Записаться</button>
-        </div>
+    <div id="userInfo"></div>
 
-        <div class="card">
-            <h3>Бассейн</h3>
-            <p>Дата: 11 ноября</p>
-            <p>Время: 15:00</p>
-            <p>Адрес: Центральная, 15</p>
-            <button>Записаться</button>
-        </div>
-    </section>
+    <div id="controls">
+        <label for="activityFilter">Фильтр по направлению:</label>
+        <select id="activityFilter">
+            <option value="">Все направления</option>
+        </select>
+
+        <input type="text" id="searchInput" placeholder="Поиск занятия">
+        <button type="button">Найти</button>
+        <button type="button">Добавить занятие</button>
+
+        <p>Поиск и управление занятиями доступны через консоль браузера.</p>
+    </div>
+
+    <div id="lessonsList" class="cards"></div>
+</section>
+
 
     <section id="prices">
         <h2>Абонементы</h2>
@@ -148,6 +143,6 @@
 <footer>
     <p>© 2026 SPORT CENTER. Все права защищены.</p>
 </footer>
-
+<script src="script.js"></script>
 </body>
 </html>
