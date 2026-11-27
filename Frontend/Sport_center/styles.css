@@ -155,3 +155,63 @@ footer {
     font-size: 14px;
     margin-top: 10px;
 }
+
+
+#userInfo {
+    text-align: center;
+    margin: 20px;
+    font-weight: bold;
+}
+
+#loginBlock,
+#controls,
+#lessonFormBlock {
+    background-color: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+#loginBlock form,
+#controls form,
+#lessonFormBlock form {
+    padding: 10px;
+}
+
+#loginBlock input,
+#controls input,
+#controls select,
+#lessonFormBlock input,
+#lessonFormBlock select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+}
+
+.lesson-card {
+    background-color: white;
+    padding: 20px;
+    margin: 10px;
+    width: 220px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.lesson-card h3 {
+    color: #217a50;
+}
+
+.lesson-card button {
+    margin: 5px 3px;
+}
+
+#loadMoreButton {
+    display: block;
+    margin: 20px auto;
+}
+
+[hidden] {
+    display: none !important;
+}

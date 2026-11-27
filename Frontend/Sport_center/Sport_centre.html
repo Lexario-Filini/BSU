@@ -57,26 +57,106 @@
     </section>
 
 
-<section id="schedule">
-    <h2>Расписание занятий</h2>
 
-    <div id="userInfo"></div>
+    <section id="schedule">
+        <h2>Расписание занятий</h2>
 
-    <div id="controls">
-        <label for="activityFilter">Фильтр по направлению:</label>
-        <select id="activityFilter">
-            <option value="">Все направления</option>
-        </select>
+        <div id="userInfo">
+            Вы не авторизованы
+        </div>
 
-        <input type="text" id="searchInput" placeholder="Поиск занятия">
-        <button type="button">Найти</button>
-        <button type="button">Добавить занятие</button>
+        <div id="loginBlock">
+            <h3>Вход в приложение</h3>
 
-        <p>Поиск и управление занятиями доступны через консоль браузера.</p>
-    </div>
+            <form id="loginForm">
+                <label for="loginName">Ваше имя:</label>
+                <input type="text" id="loginName" required>
 
-    <div id="lessonsList" class="cards"></div>
-</section>
+                <button type="submit">Войти</button>
+            </form>
+
+            <button type="button" id="logoutButton" hidden>
+                Выйти
+            </button>
+        </div>
+
+        <div id="controls">
+            <h3>Поиск и фильтрация</h3>
+
+            <form id="filterForm">
+                <label for="activityFilter">Направление:</label>
+                <select id="activityFilter">
+                    <option value="">Все направления</option>
+                </select>
+
+                <label for="addressFilter">Адрес:</label>
+                <select id="addressFilter">
+                    <option value="">Все адреса</option>
+                </select>
+
+                <label for="searchInput">Поиск:</label>
+                <input type="text" id="searchInput"
+                       placeholder="Название или тренер">
+
+                <button type="submit">Найти</button>
+                <button type="reset">Сбросить</button>
+            </form>
+
+            <button type="button" id="addButton">
+                Добавить занятие
+            </button>
+        </div>
+
+        <div id="lessonFormBlock" hidden>
+            <h3 id="lessonFormTitle">Новое занятие</h3>
+
+            <form id="lessonForm">
+                <label for="lessonActivity">Направление:</label>
+                <input type="text" id="lessonActivity" required>
+
+                <label for="lessonDescription">Описание:</label>
+                <input type="text" id="lessonDescription" required>
+
+                <label for="lessonDate">Дата:</label>
+                <input type="date" id="lessonDate" required>
+
+                <label for="lessonTime">Время:</label>
+                <input type="time" id="lessonTime" required>
+
+                <label for="lessonAddress">Адрес:</label>
+                <input type="text" id="lessonAddress" required>
+
+                <label for="lessonType">Тип занятия:</label>
+                <select id="lessonType">
+                    <option>Групповое</option>
+                    <option>Индивидуальное</option>
+                </select>
+
+                <label for="lessonAudience">Для кого:</label>
+                <select id="lessonAudience">
+                    <option>Взрослые</option>
+                    <option>Дети</option>
+                    <option>Семейное</option>
+                </select>
+
+                <label for="lessonTrainer">Тренер:</label>
+                <input type="text" id="lessonTrainer" required>
+
+                <label for="lessonCapacity">Количество мест:</label>
+                <input type="number" id="lessonCapacity" min="1" required>
+
+                <button type="submit">Сохранить</button>
+                <button type="button" id="cancelButton">Отмена</button>
+            </form>
+        </div>
+
+        <div id="lessonsList" class="cards"></div>
+
+        <button type="button" id="loadMoreButton">
+            Показать следующие 10 занятий
+        </button>
+    </section>
+
 
 
     <section id="prices">

@@ -1,527 +1,221 @@
 
-let ObjInf = [
-    {
-        id: "1",
-        description: "Групповая тренировка по фитнесу",
-        createdAt: new Date("2026-10-01T10:00:00"),
-        author: "Иванов Иван",
-        photoLink: "",
-        activity: "Фитнес",
-        date: "2026-11-19",
-        time: "10:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Анна Смирнова",
-        capacity: 15
-    },
-    {
-        id: "2",
-        description: "Занятие по йоге для начинающих",
-        createdAt: new Date("2026-10-02T11:00:00"),
-        author: "Петров Петр",
-        photoLink: "",
-        activity: "Йога",
-        date: "2026-11-19",
-        time: "12:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Мария Иванова",
-        capacity: 12
-    },
-    {
-        id: "3",
-        description: "Индивидуальное занятие в бассейне",
-        createdAt: new Date("2026-10-03T12:00:00"),
-        author: "Сидоров Алексей",
-        photoLink: "",
-        activity: "Бассейн",
-        date: "2026-11-20",
-        time: "15:00",
-        address: "Центральная, 15",
-        type: "Индивидуальное",
-        audience: "Дети",
-        trainer: "Олег Ким",
-        capacity: 1
-    },
-    {
-        id: "4",
-        description: "Тренировка в тренажерном зале",
-        createdAt: new Date("2026-10-04T13:00:00"),
-        author: "Иванов Иван",
-        photoLink: "",
-        activity: "Тренажерный зал",
-        date: "2026-11-20",
-        time: "16:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Дмитрий Волков",
-        capacity: 10
-    },
-    {
-        id: "5",
-        description: "Занятие по аэробике",
-        createdAt: new Date("2026-10-05T14:00:00"),
-        author: "Петров Петр",
-        photoLink: "",
-        activity: "Аэробика",
-        date: "2026-11-21",
-        time: "10:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Анна Смирнова",
-        capacity: 15
-    },
-    {
-        id: "6",
-        description: "Занятие по растяжке",
-        createdAt: new Date("2026-10-06T15:00:00"),
-        author: "Сидоров Алексей",
-        photoLink: "",
-        activity: "Стрейчинг",
-        date: "2026-11-21",
-        time: "11:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Мария Иванова",
-        capacity: 12
-    },
-    {
-        id: "7",
-        description: "Тренировка на батутах",
-        createdAt: new Date("2026-10-07T16:00:00"),
-        author: "Иванов Иван",
-        photoLink: "",
-        activity: "Батуты",
-        date: "2026-11-22",
-        time: "12:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Дети",
-        trainer: "Олег Ким",
-        capacity: 8
-    },
-    {
-        id: "8",
-        description: "Семейное занятие в бассейне",
-        createdAt: new Date("2026-10-08T17:00:00"),
-        author: "Петров Петр",
-        photoLink: "",
-        activity: "Бассейн",
-        date: "2026-11-22",
-        time: "13:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Семейное",
-        trainer: "Олег Ким",
-        capacity: 10
-    },
-    {
-        id: "9",
-        description: "Индивидуальная тренировка по фитнесу",
-        createdAt: new Date("2026-10-09T18:00:00"),
-        author: "Сидоров Алексей",
-        photoLink: "",
-        activity: "Фитнес",
-        date: "2026-11-23",
-        time: "14:00",
-        address: "Центральная, 15",
-        type: "Индивидуальное",
-        audience: "Взрослые",
-        trainer: "Дмитрий Волков",
-        capacity: 1
-    },
-    {
-        id: "10",
-        description: "Групповая тренировка по йоге",
-        createdAt: new Date("2026-10-10T19:00:00"),
-        author: "Иванов Иван",
-        photoLink: "",
-        activity: "Йога",
-        date: "2026-11-23",
-        time: "15:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Мария Иванова",
-        capacity: 12
-    },
-    {
-        id: "11",
-        description: "Занятие по пилатесу",
-        createdAt: new Date("2026-10-11T10:00:00"),
-        author: "Петров Петр",
-        photoLink: "",
-        activity: "Пилатес",
-        date: "2026-11-24",
-        time: "10:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Анна Смирнова",
-        capacity: 10
-    },
-    {
-        id: "12",
-        description: "Детская тренировка по плаванию",
-        createdAt: new Date("2026-10-12T11:00:00"),
-        author: "Сидоров Алексей",
-        photoLink: "",
-        activity: "Бассейн",
-        date: "2026-11-24",
-        time: "11:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Дети",
-        trainer: "Олег Ким",
-        capacity: 8
-    },
-    {
-        id: "13",
-        description: "Тренировка по аэробике для начинающих",
-        createdAt: new Date("2026-10-13T12:00:00"),
-        author: "Иванов Иван",
-        photoLink: "",
-        activity: "Аэробика",
-        date: "2026-11-25",
-        time: "12:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Мария Иванова",
-        capacity: 15
-    },
-    {
-        id: "14",
-        description: "Индивидуальное занятие по растяжке",
-        createdAt: new Date("2026-10-14T13:00:00"),
-        author: "Петров Петр",
-        photoLink: "",
-        activity: "Стрейчинг",
-        date: "2026-11-25",
-        time: "13:00",
-        address: "Абая, 120",
-        type: "Индивидуальное",
-        audience: "Взрослые",
-        trainer: "Анна Смирнова",
-        capacity: 1
-    },
-    {
-        id: "15",
-        description: "Семейная тренировка по йоге",
-        createdAt: new Date("2026-10-15T14:00:00"),
-        author: "Сидоров Алексей",
-        photoLink: "",
-        activity: "Йога",
-        date: "2026-11-26",
-        time: "14:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Семейное",
-        trainer: "Мария Иванова",
-        capacity: 10
-    },
-    {
-        id: "16",
-        description: "Занятие в тренажерном зале",
-        createdAt: new Date("2026-10-16T15:00:00"),
-        author: "Иванов Иван",
-        photoLink: "",
-        activity: "Тренажерный зал",
-        date: "2026-11-26",
-        time: "15:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Дмитрий Волков",
-        capacity: 10
-    },
-    {
-        id: "17",
-        description: "Групповое занятие на батутах",
-        createdAt: new Date("2026-10-17T16:00:00"),
-        author: "Петров Петр",
-        photoLink: "",
-        activity: "Батуты",
-        date: "2026-11-27",
-        time: "16:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Дети",
-        trainer: "Олег Ким",
-        capacity: 8
-    },
-    {
-        id: "18",
-        description: "Индивидуальная тренировка по пилатесу",
-        createdAt: new Date("2026-10-18T17:00:00"),
-        author: "Сидоров Алексей",
-        photoLink: "",
-        activity: "Пилатес",
-        date: "2026-11-27",
-        time: "17:00",
-        address: "Абая, 120",
-        type: "Индивидуальное",
-        audience: "Взрослые",
-        trainer: "Анна Смирнова",
-        capacity: 1
-    },
-    {
-        id: "19",
-        description: "Тренировка по фитнесу для детей",
-        createdAt: new Date("2026-10-19T18:00:00"),
-        author: "Иванов Иван",
-        photoLink: "",
-        activity: "Фитнес",
-        date: "2026-11-28",
-        time: "18:00",
-        address: "Центральная, 15",
-        type: "Групповое",
-        audience: "Дети",
-        trainer: "Дмитрий Волков",
-        capacity: 10
-    },
-    {
-        id: "20",
-        description: "Групповое занятие по плаванию",
-        createdAt: new Date("2026-10-20T19:00:00"),
-        author: "Петров Петр",
-        photoLink: "",
-        activity: "Бассейн",
-        date: "2026-11-28",
-        time: "19:00",
-        address: "Абая, 120",
-        type: "Групповое",
-        audience: "Взрослые",
-        trainer: "Олег Ким",
-        capacity: 12
-    }
+const STORAGE_KEY = "sportCenterLessons";
+const USER_KEY = "sportCenterUser";
+
+// Начальные данные для первого запуска
+const initialData = [
+    ["Фитнес", "Групповая тренировка по фитнесу", "2026-11-19", "10:00", "Центральная, 15", "Анна Смирнова", "Взрослые", 15],
+    ["Йога", "Занятие по йоге для начинающих", "2026-11-19", "12:00", "Абая, 120", "Мария Иванова", "Взрослые", 12],
+    ["Бассейн", "Индивидуальное занятие в бассейне", "2026-11-20", "15:00", "Центральная, 15", "Олег Ким", "Дети", 1],
+    ["Тренажерный зал", "Тренировка в тренажерном зале", "2026-11-20", "16:00", "Абая, 120", "Дмитрий Волков", "Взрослые", 10],
+    ["Аэробика", "Занятие по аэробике", "2026-11-21", "10:00", "Центральная, 15", "Анна Смирнова", "Взрослые", 15],
+    ["Стрейчинг", "Занятие по растяжке", "2026-11-21", "11:00", "Абая, 120", "Мария Иванова", "Взрослые", 12],
+    ["Батуты", "Тренировка на батутах", "2026-11-22", "12:00", "Центральная, 15", "Олег Ким", "Дети", 8],
+    ["Бассейн", "Семейное занятие в бассейне", "2026-11-22", "13:00", "Абая, 120", "Олег Ким", "Семейное", 10],
+    ["Фитнес", "Индивидуальная тренировка по фитнесу", "2026-11-23", "14:00", "Центральная, 15", "Дмитрий Волков", "Взрослые", 1],
+    ["Йога", "Групповая тренировка по йоге", "2026-11-23", "15:00", "Абая, 120", "Мария Иванова", "Взрослые", 12],
+    ["Пилатес", "Занятие по пилатесу", "2026-11-24", "10:00", "Центральная, 15", "Анна Смирнова", "Взрослые", 10],
+    ["Бассейн", "Детская тренировка по плаванию", "2026-11-24", "11:00", "Абая, 120", "Олег Ким", "Дети", 8],
+    ["Аэробика", "Тренировка по аэробике для начинающих", "2026-11-25", "12:00", "Центральная, 15", "Мария Иванова", "Взрослые", 15],
+    ["Стрейчинг", "Индивидуальное занятие по растяжке", "2026-11-25", "13:00", "Абая, 120", "Анна Смирнова", "Взрослые", 1],
+    ["Йога", "Семейная тренировка по йоге", "2026-11-26", "14:00", "Центральная, 15", "Мария Иванова", "Семейное", 10],
+    ["Тренажерный зал", "Занятие в тренажерном зале", "2026-11-26", "15:00", "Абая, 120", "Дмитрий Волков", "Взрослые", 10],
+    ["Батуты", "Групповое занятие на батутах", "2026-11-27", "16:00", "Центральная, 15", "Олег Ким", "Дети", 8],
+    ["Пилатес", "Индивидуальная тренировка по пилатесу", "2026-11-27", "17:00", "Абая, 120", "Анна Смирнова", "Взрослые", 1],
+    ["Фитнес", "Тренировка по фитнесу для детей", "2026-11-28", "18:00", "Центральная, 15", "Дмитрий Волков", "Дети", 10],
+    ["Бассейн", "Групповое занятие по плаванию", "2026-11-28", "19:00", "Абая, 120", "Олег Ким", "Взрослые", 12]
 ];
 
 
-// Класс для работы с данными
+// МОДЕЛЬ
 class SportsCenter {
 
     _objs = [];
 
-    constructor(Objs) {
-        this.addAll(Objs);
-    }
+    constructor() {
+        this.restore();
 
-    _isValidDate(value) {
-        return value instanceof Date && !isNaN(value.getTime());
-    }
+        // Если данных еще нет, загружаем начальные занятия
+        if (this._objs.length === 0 &&
+            localStorage.getItem(STORAGE_KEY) === null) {
 
-    _isValidPartial(Obj) {
-        if (Obj === null || typeof Obj !== "object" || Array.isArray(Obj)) {
-            return false;
+            initialData.forEach((item, index) => {
+                this._objs.push({
+                    id: String(index + 1),
+                    description: item[1],
+                    createdAt: new Date(2026, 9, index + 1),
+                    author: "Иванов Иван",
+                    photoLink: "",
+                    activity: item[0],
+                    date: item[2],
+                    time: item[3],
+                    address: item[4],
+                    type: "Групповое",
+                    audience: item[6],
+                    trainer: item[5],
+                    capacity: item[7]
+                });
+            });
+
+            this.save();
         }
+    }
 
-        let allowedFields = [
-            "description", "photoLink", "activity", "date",
-            "time", "address", "type", "audience", "trainer", "capacity"
-        ];
+    // Сохранение данных
+    save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this._objs));
+    }
 
-        for (let key of Object.keys(Obj)) {
-            if (!allowedFields.includes(key)) {
-                return false;
+    // Восстановление данных
+    restore() {
+        let data = localStorage.getItem(STORAGE_KEY);
+
+        if (data) {
+            try {
+                this._objs = JSON.parse(data);
+
+                this._objs.forEach(obj => {
+                    obj.createdAt = new Date(obj.createdAt);
+                });
+            } catch (error) {
+                console.error("Ошибка чтения данных:", error);
+                this._objs = [];
             }
         }
+    }
 
-        if ("description" in Obj &&
-            (typeof Obj.description !== "string" ||
-            Obj.description.trim() === "" ||
-            Obj.description.length >= 200)) {
+    // Проверка объекта
+    validateObj(obj) {
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
             return false;
         }
 
-        if ("photoLink" in Obj && typeof Obj.photoLink !== "string") {
+        if (typeof obj.id !== "string" || obj.id.trim() === "") {
             return false;
         }
 
-        let stringFields = [
+        if (typeof obj.description !== "string" ||
+            obj.description.trim() === "" ||
+            obj.description.length >= 200) {
+            return false;
+        }
+
+        if (!(obj.createdAt instanceof Date) ||
+            isNaN(obj.createdAt.getTime())) {
+            return false;
+        }
+
+        if (typeof obj.author !== "string" || obj.author.trim() === "") {
+            return false;
+        }
+
+        let fields = [
             "activity", "date", "time", "address",
             "type", "audience", "trainer"
         ];
 
-        for (let field of stringFields) {
-            if (field in Obj &&
-                (typeof Obj[field] !== "string" || Obj[field].trim() === "")) {
+        for (let field of fields) {
+            if (typeof obj[field] !== "string" || obj[field].trim() === "") {
                 return false;
             }
         }
 
-        if ("capacity" in Obj &&
-            (!Number.isInteger(Obj.capacity) || Obj.capacity < 1)) {
+        if (!Number.isInteger(obj.capacity) || obj.capacity < 1) {
+            return false;
+        }
+
+        if (obj.photoLink !== undefined &&
+            typeof obj.photoLink !== "string") {
             return false;
         }
 
         return true;
     }
 
-    getObjs(skip = 0, top = 10, filterConfig = {}) {
+    // Получение списка
+    getObjs(skip = 0, top = 10, filters = {}) {
         if (!Number.isInteger(skip) || skip < 0 ||
             !Number.isInteger(top) || top < 0) {
             return [];
         }
 
-        if (filterConfig === null ||
-            typeof filterConfig !== "object" ||
-            Array.isArray(filterConfig)) {
-            return [];
-        }
-
         let result = [...this._objs];
 
-        let sortBy = filterConfig.sortBy || "createdAt";
-        let sortOrder = filterConfig.sortOrder || "asc";
-
-        let allowedFields = [
-            "id", "description", "createdAt", "author", "photoLink",
-            "activity", "date", "time", "address", "type",
-            "audience", "trainer", "capacity"
-        ];
-
-        if (!allowedFields.includes(sortBy) ||
-            !["asc", "desc"].includes(sortOrder)) {
-            return [];
+        for (let key of ["activity", "address"]) {
+            if (filters[key]) {
+                result = result.filter(obj =>
+                    obj[key].toLowerCase().includes(filters[key].toLowerCase())
+                );
+            }
         }
 
-        for (let key of Object.keys(filterConfig)) {
-            if (key === "sortBy" || key === "sortOrder") {
-                continue;
-            }
+        if (filters.search) {
+            let text = filters.search.toLowerCase();
 
-            if (!allowedFields.includes(key)) {
-                return [];
-            }
-
-            result = result.filter(obj => {
-                if (obj[key] instanceof Date) {
-                    let filterDate = new Date(filterConfig[key]);
-
-                    return !isNaN(filterDate.getTime()) &&
-                        obj[key].getTime() === filterDate.getTime();
-                }
-
-                if (typeof obj[key] === "string") {
-                    return obj[key].toLowerCase().includes(
-                        String(filterConfig[key]).toLowerCase()
-                    );
-                }
-
-                return obj[key] === filterConfig[key];
-            });
+            result = result.filter(obj =>
+                obj.activity.toLowerCase().includes(text) ||
+                obj.description.toLowerCase().includes(text) ||
+                obj.trainer.toLowerCase().includes(text)
+            );
         }
 
-        result.sort((a, b) => {
-            let valueA = a[sortBy];
-            let valueB = b[sortBy];
-
-            if (valueA instanceof Date) {
-                valueA = valueA.getTime();
-                valueB = valueB.getTime();
-            }
-
-            if (typeof valueA === "string") {
-                valueA = valueA.toLowerCase();
-                valueB = valueB.toLowerCase();
-            }
-
-            if (valueA < valueB) {
-                return sortOrder === "asc" ? -1 : 1;
-            }
-
-            if (valueA > valueB) {
-                return sortOrder === "asc" ? 1 : -1;
-            }
-
-            return 0;
-        });
+        result.sort((a, b) =>
+            new Date(a.date + "T" + a.time) -
+            new Date(b.date + "T" + b.time)
+        );
 
         return result.slice(skip, skip + top);
     }
 
+    // Получение одного занятия
     getObj(id) {
         return this._objs.find(obj => obj.id === id) || null;
     }
 
-    validateObj(Obj) {
-        if (Obj === null || typeof Obj !== "object" || Array.isArray(Obj)) {
+    // Добавление занятия
+    addObj(obj) {
+        if (!this.validateObj(obj) || this.getObj(obj.id)) {
             return false;
         }
 
-        if (typeof Obj.id !== "string" || Obj.id.trim() === "") {
+        this._objs.push(obj);
+        this.save();
+
+        return true;
+    }
+
+    // Изменение занятия
+    editObj(id, changes) {
+        let obj = this.getObj(id);
+
+        if (!obj || !changes || typeof changes !== "object") {
             return false;
         }
 
-        if (typeof Obj.description !== "string" ||
-            Obj.description.trim() === "" ||
-            Obj.description.length >= 200) {
-            return false;
-        }
-
-        if (!this._isValidDate(Obj.createdAt)) {
-            return false;
-        }
-
-        if (typeof Obj.author !== "string" || Obj.author.trim() === "") {
-            return false;
-        }
-
-        let requiredFields = [
-            "activity", "date", "time", "address",
-            "type", "audience", "trainer", "capacity"
+        let allowed = [
+            "description", "photoLink", "activity", "date",
+            "time", "address", "type", "audience", "trainer", "capacity"
         ];
 
-        for (let field of requiredFields) {
-            if (!(field in Obj)) {
+        for (let key of Object.keys(changes)) {
+            if (!allowed.includes(key)) {
                 return false;
             }
         }
 
-        return this._isValidPartial({
-            description: Obj.description,
-            photoLink: Obj.photoLink ?? "",
-            activity: Obj.activity,
-            date: Obj.date,
-            time: Obj.time,
-            address: Obj.address,
-            type: Obj.type,
-            audience: Obj.audience,
-            trainer: Obj.trainer,
-            capacity: Obj.capacity
-        });
-    }
+        let updated = { ...obj, ...changes };
 
-    addObj(Obj) {
-        if (!this.validateObj(Obj)) {
+        if (!this.validateObj(updated)) {
             return false;
         }
 
-        if (this.getObj(Obj.id)) {
-            return false;
-        }
+        Object.assign(obj, changes);
+        this.save();
 
-        this._objs.push(Obj);
         return true;
     }
 
-    editObj(id, Obj) {
-        let existing = this.getObj(id);
-
-        if (!existing || !this._isValidPartial(Obj)) {
-            return false;
-        }
-
-        Object.assign(existing, Obj);
-        return true;
-    }
-
+    // Удаление занятия
     removeObj(id) {
         let index = this._objs.findIndex(obj => obj.id === id);
 
@@ -530,105 +224,119 @@ class SportsCenter {
         }
 
         this._objs.splice(index, 1);
+        this.save();
+
         return true;
     }
 
-    addAll(Objs) {
-        if (!Array.isArray(Objs)) {
-            return [];
-        }
+    // Получение следующего ID
+    getNewId() {
+        let maxId = 0;
 
-        let added = [];
+        this._objs.forEach(obj => {
+            let number = Number(obj.id);
 
-        for (let Obj of Objs) {
-            if (this.addObj(Obj)) {
-                added.push(Obj);
+            if (Number.isInteger(number) && number > maxId) {
+                maxId = number;
             }
-        }
+        });
 
-        return added;
-    }
-
-    clear() {
-        this._objs = [];
-    }
-
-    getCount() {
-        return this._objs.length;
+        return String(maxId + 1);
     }
 }
 
 
-// Класс для отображения страницы
+// ПРЕДСТАВЛЕНИЕ
 class View {
 
     constructor(model) {
         this.model = model;
         this.list = document.getElementById("lessonsList");
         this.userInfo = document.getElementById("userInfo");
-        this.filter = document.getElementById("activityFilter");
+        this.activityFilter = document.getElementById("activityFilter");
+        this.addressFilter = document.getElementById("addressFilter");
+        this.loadMoreButton = document.getElementById("loadMoreButton");
+        this.loginForm = document.getElementById("loginForm");
+        this.logoutButton = document.getElementById("logoutButton");
         this.controls = document.getElementById("controls");
+        this.lessonFormBlock = document.getElementById("lessonFormBlock");
+        this.lessonForm = document.getElementById("lessonForm");
     }
 
-    // Отображение пользователя
+    // Показ пользователя
     showUser(user) {
-        if (user) {
-            this.userInfo.textContent = "Текущий пользователь: " + user;
-        } else {
-            this.userInfo.textContent = "Вы не авторизованы";
-        }
+        this.userInfo.textContent = user
+            ? "Вы вошли как: " + user
+            : "Вы не авторизованы";
 
-        if (this.controls) {
-            this.controls.style.display = user ? "block" : "none";
-        }
+        this.loginForm.hidden = Boolean(user);
+        this.logoutButton.hidden = !user;
+        this.controls.hidden = !user;
     }
 
-    // Заполнение фильтра
+    // Заполнение фильтров
     showFilters() {
-        if (!this.filter) {
-            return;
-        }
-
-        this.filter.innerHTML = '<option value="">Все направления</option>';
-
-        let lessons = this.model.getObjs(0, 1000);
-
         let activities = [...new Set(
-            lessons.map(lesson => lesson.activity)
+            this.model.getObjs(0, 1000).map(obj => obj.activity)
         )];
 
-        activities.forEach(activity => {
+        let addresses = [...new Set(
+            this.model.getObjs(0, 1000).map(obj => obj.address)
+        )];
+
+        let oldActivity = this.activityFilter.value;
+        let oldAddress = this.addressFilter.value;
+
+        this.activityFilter.innerHTML =
+            '<option value="">Все направления</option>';
+
+        this.addressFilter.innerHTML =
+            '<option value="">Все адреса</option>';
+
+        activities.forEach(value => {
             let option = document.createElement("option");
-
-            option.value = activity;
-            option.textContent = activity;
-
-            this.filter.appendChild(option);
+            option.value = value;
+            option.textContent = value;
+            this.activityFilter.appendChild(option);
         });
+
+        addresses.forEach(value => {
+            let option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            this.addressFilter.appendChild(option);
+        });
+
+        this.activityFilter.value = oldActivity;
+        this.addressFilter.value = oldAddress;
     }
 
-    // Создание карточки занятия
-    createCard(lesson, user) {
-        let card = document.createElement("div");
+    // Создание карточки
+    createCard(obj, user) {
+        let card = document.createElement("article");
         card.className = "lesson-card";
+        card.dataset.id = obj.id;
 
         let title = document.createElement("h3");
-        title.textContent = lesson.activity;
+        title.textContent = obj.activity;
 
         let description = document.createElement("p");
-        description.textContent = lesson.description;
+        description.textContent = obj.description;
 
         let date = document.createElement("p");
-        date.textContent = "Дата: " + lesson.date;
+        date.textContent = "Дата: " + obj.date;
 
         let time = document.createElement("p");
-        time.textContent = "Время: " + lesson.time;
+        time.textContent = "Время: " + obj.time;
 
         let address = document.createElement("p");
-        address.textContent = "Адрес: " + lesson.address;
+        address.textContent = "Адрес: " + obj.address;
 
         let trainer = document.createElement("p");
-        trainer.textContent = "Тренер: " + lesson.trainer;
+        trainer.textContent = "Тренер: " + obj.trainer;
+
+        let audience = document.createElement("p");
+        audience.textContent = "Для кого: " + obj.audience;
 
         card.append(
             title,
@@ -636,29 +344,28 @@ class View {
             date,
             time,
             address,
-            trainer
+            trainer,
+            audience
         );
 
-        if (user && user === lesson.author) {
-            let actions = document.createElement("p");
-            actions.className = "lesson-actions";
-            actions.textContent = "Автор: " + lesson.author;
-
+        if (user && obj.author === user) {
             let editButton = document.createElement("button");
-            editButton.textContent = "Редактировать";
             editButton.type = "button";
+            editButton.dataset.action = "edit";
+            editButton.textContent = "Редактировать";
 
             let deleteButton = document.createElement("button");
-            deleteButton.textContent = "Удалить";
             deleteButton.type = "button";
+            deleteButton.dataset.action = "delete";
+            deleteButton.textContent = "Удалить";
 
-            card.append(actions, editButton, deleteButton);
+            card.append(editButton, deleteButton);
         }
 
         return card;
     }
 
-    // Отображение списка занятий
+    // Отображение занятий
     showLessons(lessons, user) {
         this.list.innerHTML = "";
 
@@ -667,165 +374,298 @@ class View {
             return;
         }
 
-        lessons.forEach(lesson => {
-            let card = this.createCard(lesson, user);
-            this.list.appendChild(card);
+        lessons.forEach(obj => {
+            this.list.appendChild(this.createCard(obj, user));
         });
     }
 
-    // Обновление страницы
-    update(user) {
-        this.showUser(user);
-        this.showFilters();
+    // Заполнение формы редактирования
+    fillForm(obj) {
+        document.getElementById("lessonActivity").value = obj.activity;
+        document.getElementById("lessonDescription").value = obj.description;
+        document.getElementById("lessonDate").value = obj.date;
+        document.getElementById("lessonTime").value = obj.time;
+        document.getElementById("lessonAddress").value = obj.address;
+        document.getElementById("lessonType").value = obj.type;
+        document.getElementById("lessonAudience").value = obj.audience;
+        document.getElementById("lessonTrainer").value = obj.trainer;
+        document.getElementById("lessonCapacity").value = obj.capacity;
 
-        let lessons = this.model.getObjs(0, 1000);
+        document.getElementById("lessonFormTitle").textContent =
+            "Редактирование занятия";
 
-        this.showLessons(lessons, user);
+        this.lessonFormBlock.hidden = false;
+    }
+
+    // Очистка формы
+    clearForm() {
+        this.lessonForm.reset();
+        this.lessonFormBlock.hidden = true;
     }
 }
 
 
-// Текущий пользователь
-// Укажи null, если пользователь не авторизован
-var user = "Иванов Иван";
+// КОНТРОЛЛЕР
+const SportsApp = (function () {
 
+    const model = new SportsCenter();
+    const view = new View(model);
 
-// Создание модели и отображения
-var center = new SportsCenter(ObjInf);
-var view = new View(center);
+    let user = localStorage.getItem(USER_KEY) || null;
+    let skip = 0;
+    const pageSize = 10;
+    let editingId = null;
 
+    let filters = {
+        activity: "",
+        address: "",
+        search: ""
+    };
 
-// Модуль приложения
-var SportsApp = (function () {
+    // Обновление списка
+    function render(reset = false) {
+        if (reset) {
+            skip = 0;
+        }
 
-    // Обновление страницы
-    function render() {
-        view.update(user);
+        let lessons = model.getObjs(skip, pageSize, filters);
+
+        if (reset) {
+            view.list.innerHTML = "";
+        }
+
+        lessons.forEach(obj => {
+            view.list.appendChild(view.createCard(obj, user));
+        });
+
+        view.showUser(user);
+        view.showFilters();
+
+        let total = model.getObjs(0, 10000, filters).length;
+
+        view.loadMoreButton.hidden = skip + pageSize >= total;
+    }
+
+    // Вход пользователя
+    function login(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("loginName").value.trim();
+
+        if (!name) {
+            alert("Введите имя");
+            return;
+        }
+
+        user = name;
+        localStorage.setItem(USER_KEY, user);
+
+        render(true);
+    }
+
+    // Выход пользователя
+    function logout() {
+        user = null;
+        localStorage.removeItem(USER_KEY);
+
+        view.clearForm();
+        render(true);
     }
 
     // Добавление занятия
-    function addObj(Obj) {
+    function addLesson(event) {
+        event.preventDefault();
+
         if (!user) {
-            console.log("Необходимо авторизоваться");
-            return false;
+            alert("Сначала войдите в приложение");
+            return;
         }
 
-        Obj = { ...Obj, author: user };
+        let obj = {
+            id: model.getNewId(),
+            description: document.getElementById("lessonDescription").value.trim(),
+            createdAt: new Date(),
+            author: user,
+            photoLink: "",
+            activity: document.getElementById("lessonActivity").value.trim(),
+            date: document.getElementById("lessonDate").value,
+            time: document.getElementById("lessonTime").value,
+            address: document.getElementById("lessonAddress").value.trim(),
+            type: document.getElementById("lessonType").value,
+            audience: document.getElementById("lessonAudience").value,
+            trainer: document.getElementById("lessonTrainer").value.trim(),
+            capacity: Number(document.getElementById("lessonCapacity").value)
+        };
 
-        let result = center.addObj(Obj);
-
-        if (result) {
-            render();
-            console.log("Занятие успешно добавлено");
+        if (model.addObj(obj)) {
+            view.clearForm();
+            render(true);
         } else {
-            console.log("Не удалось добавить занятие");
+            alert("Проверьте правильность заполнения формы");
         }
-
-        return result;
-    }
-
-    // Удаление занятия
-    function removeObj(id) {
-        let Obj = center.getObj(id);
-
-        if (!Obj) {
-            console.log("Занятие не найдено");
-            return false;
-        }
-
-        if (!user || Obj.author !== user) {
-            console.log("Нет прав на удаление");
-            return false;
-        }
-
-        let result = center.removeObj(id);
-
-        if (result) {
-            render();
-            console.log("Занятие удалено");
-        }
-
-        return result;
     }
 
     // Редактирование занятия
-    function editObj(id, Obj) {
-        let oldObj = center.getObj(id);
+    function editLesson(event) {
+        event.preventDefault();
 
-        if (!oldObj) {
-            console.log("Занятие не найдено");
-            return false;
+        if (!editingId) {
+            return;
         }
 
-        if (!user || oldObj.author !== user) {
-            console.log("Нет прав на редактирование");
-            return false;
-        }
+        let changes = {
+            description: document.getElementById("lessonDescription").value.trim(),
+            activity: document.getElementById("lessonActivity").value.trim(),
+            date: document.getElementById("lessonDate").value,
+            time: document.getElementById("lessonTime").value,
+            address: document.getElementById("lessonAddress").value.trim(),
+            type: document.getElementById("lessonType").value,
+            audience: document.getElementById("lessonAudience").value,
+            trainer: document.getElementById("lessonTrainer").value.trim(),
+            capacity: Number(document.getElementById("lessonCapacity").value)
+        };
 
-        let result = center.editObj(id, Obj);
-
-        if (result) {
-            render();
-            console.log("Занятие изменено");
+        if (model.editObj(editingId, changes)) {
+            editingId = null;
+            view.clearForm();
+            render(true);
         } else {
-            console.log("Ошибка изменения занятия");
+            alert("Не удалось изменить занятие");
         }
-
-        return result;
     }
 
-    // Поиск занятий
-    function searchObj(text) {
-        if (typeof text !== "string") {
-            return [];
-        }
+    // Фильтрация
+    function applyFilters(event) {
+        event.preventDefault();
 
-        let result = center.getObjs(0, 1000).filter(lesson =>
-            lesson.activity.toLowerCase().includes(text.toLowerCase()) ||
-            lesson.description.toLowerCase().includes(text.toLowerCase()) ||
-            lesson.trainer.toLowerCase().includes(text.toLowerCase())
-        );
+        filters.activity = view.activityFilter.value;
+        filters.address = view.addressFilter.value;
+        filters.search = document.getElementById("searchInput").value.trim();
 
-        view.showLessons(result, user);
-
-        return result;
+        render(true);
     }
 
-    // Фильтрация по направлению
-    function filterObj(activity) {
-        let result;
+    // Сброс фильтров
+    function resetFilters() {
+        filters = {
+            activity: "",
+            address: "",
+            search: ""
+        };
 
-        if (activity === "") {
-            result = center.getObjs(0, 1000);
-        } else {
-            result = center.getObjs(0, 1000, {
-                activity: activity
+        render(true);
+    }
+
+    // Обработка кнопок карточек через делегирование
+    function handleCardClick(event) {
+        let button = event.target.closest("button[data-action]");
+
+        if (!button) {
+            return;
+        }
+
+        let card = button.closest(".lesson-card");
+
+        if (!card) {
+            return;
+        }
+
+        let id = card.dataset.id;
+        let obj = model.getObj(id);
+
+        if (!obj || !user || obj.author !== user) {
+            alert("Нет доступа к этому занятию");
+            return;
+        }
+
+        if (button.dataset.action === "delete") {
+            if (confirm("Удалить это занятие?")) {
+                model.removeObj(id);
+                render(true);
+            }
+        }
+
+        if (button.dataset.action === "edit") {
+            editingId = id;
+            view.fillForm(obj);
+        }
+    }
+
+    // Открытие формы добавления
+    function openAddForm() {
+        if (!user) {
+            alert("Сначала войдите в приложение");
+            return;
+        }
+
+        editingId = null;
+        view.lessonForm.reset();
+
+        document.getElementById("lessonFormTitle").textContent =
+            "Новое занятие";
+
+        view.lessonFormBlock.hidden = false;
+    }
+
+    // Загрузка следующей страницы
+    function loadMore() {
+        skip += pageSize;
+
+        let lessons = model.getObjs(skip, pageSize, filters);
+
+        lessons.forEach(obj => {
+            view.list.appendChild(view.createCard(obj, user));
+        });
+
+        let total = model.getObjs(0, 10000, filters).length;
+
+        view.loadMoreButton.hidden = skip + pageSize >= total;
+    }
+
+    // Подключение событий
+    function init() {
+        view.loginForm.addEventListener("submit", login);
+
+        view.logoutButton.addEventListener("click", logout);
+
+        document.getElementById("filterForm")
+            .addEventListener("submit", applyFilters);
+
+        document.getElementById("filterForm")
+            .addEventListener("reset", () => {
+                setTimeout(resetFilters, 0);
             });
-        }
 
-        view.showLessons(result, user);
+        document.getElementById("addButton")
+            .addEventListener("click", openAddForm);
 
-        return result;
+        document.getElementById("cancelButton")
+            .addEventListener("click", () => {
+                editingId = null;
+                view.clearForm();
+            });
+
+        view.lessonForm.addEventListener("submit", event => {
+            if (editingId) {
+                editLesson(event);
+            } else {
+                addLesson(event);
+            }
+        });
+
+        view.list.addEventListener("click", handleCardClick);
+
+        view.loadMoreButton.addEventListener("click", loadMore);
+
+        render(true);
     }
 
-    // Получение всех занятий
-    function getAll() {
-        return center.getObjs(0, 1000);
-    }
-
-    // Возвращаем доступные функции
     return {
-        render,
-        addObj,
-        removeObj,
-        editObj,
-        searchObj,
-        filterObj,
-        getAll
+        init
     };
 
 })();
 
 
-// Первоначальное отображение страницы
-SportsApp.render();
+// Запуск приложения
+SportsApp.init();
